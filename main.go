@@ -21,12 +21,14 @@ func main() {
 
 	r.HandleFunc("/hello/{name}", func(w http.ResponseWriter, r *http.Request) {
 		vars := mux.Vars(r)
+		name := vars["name"]
+		
 		tmpl, err := template.ParseFiles("templates/hello.html")
 		if err != nil {
 			http.Error(w, "Template error", 500)
 			return
 		}
-		tmpl.Execute(w, vars)
+		tmpl.Execute(w, map[string]string{"Name": name})
 	})
 
 	log.Println("Server berjalan di http://localhost:8080")

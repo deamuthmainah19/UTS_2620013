@@ -28,7 +28,9 @@ func main() {
 			http.Error(w, "Template error", 500)
 			return
 		}
-		tmpl.Execute(w, map[string]string{"Name": name})
+		name := vars["name"]
+        tmpl.Execute(w, map[string]string{
+			"name": name,
 	})
 
 	log.Println("Server berjalan di http://localhost:8080")

@@ -1,4 +1,4 @@
-module UTS_2620013
+module webapp
 
 go 1.22
 

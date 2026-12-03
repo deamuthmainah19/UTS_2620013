@@ -3,7 +3,7 @@ package main
 import (
 	"log"
 	"net/http"
-	"text/template"
+	"html/template"
 
 	"github.com/gorilla/mux"
 )
@@ -29,8 +29,10 @@ func main() {
 			return
 		}
 		name := vars["name"]
-        tmpl.Execute(w, map[string]string{
-			"name": name,})
+
+tmpl.Execute(w, map[string]string{
+    "Name": name,
+})
 
 	log.Println("Server berjalan di http://localhost:8080")
 	log.Fatal(http.ListenAndServe(":8080", r))

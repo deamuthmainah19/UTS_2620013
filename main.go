@@ -1,9 +1,9 @@
 package main
 
 import (
+	"html/template"
 	"log"
 	"net/http"
-	"html/template"
 
 	"github.com/gorilla/mux"
 )
@@ -22,17 +22,17 @@ func main() {
 	r.HandleFunc("/hello/{name}", func(w http.ResponseWriter, r *http.Request) {
 		vars := mux.Vars(r)
 		name := vars["name"]
-		
+
 		tmpl, err := template.ParseFiles("templates/hello.html")
 		if err != nil {
 			http.Error(w, "Template error", 500)
 			return
 		}
-		name := vars["name"]
 
-tmpl.Execute(w, map[string]string{
-    "Name": name,
-})
+		tmpl.Execute(w, map[string]string{
+			"Name": name,
+		})
+	})
 
 	log.Println("Server berjalan di http://localhost:8080")
 	log.Fatal(http.ListenAndServe(":8080", r))
